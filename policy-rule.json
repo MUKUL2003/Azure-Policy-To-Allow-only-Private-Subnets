@@ -1,0 +1,25 @@
+{
+  "if": {
+    "allOf": [
+      {
+        "field": "type",
+        "equals": "Microsoft.Network/virtualNetworks/subnets"
+      },
+      {
+        "anyOf": [
+          {
+            "field": "Microsoft.Network/virtualNetworks/subnets/defaultOutboundAccess",
+            "equals": true
+          },
+          {
+            "field": "Microsoft.Network/virtualNetworks/subnets/defaultOutboundAccess",
+            "exists": "false"
+          }
+        ]
+      }
+    ]
+  },
+  "then": {
+    "effect": "[parameters('effect')]"
+  }
+}
